@@ -7,7 +7,9 @@ página, lido da Performance API do navegador.
 
 | Arquivo | Para quê |
 |---|---|
-| `index.html` | a página (PT no HTML, EN no script) |
+| `index.html` | a página em português (é a fonte: edite aqui) |
+| `en/index.html` | versão em inglês, **gerada** a partir do `index.html` |
+| `_build/` | tradução (`en.json`) e gerador da versão em inglês; não é publicado |
 | `foto.jpg`, `favicon.png` | foto do topo e ícone redondo da aba |
 | `og.png` | imagem 1200×630 do card ao compartilhar no LinkedIn, WhatsApp etc. |
 | `llms.txt` | resumo em Markdown de todo o conteúdo, para agentes de IA |
@@ -21,7 +23,7 @@ página, lido da Performance API do navegador.
 
    ```bash
    git init
-   git add index.html foto.jpg favicon.png og.png llms.txt robots.txt sitemap.xml README.md
+   git add .
    git commit -m "Portfólio"
    git branch -M main
    git remote add origin https://github.com/DevairRestani/DevairRestani.github.io.git
@@ -52,6 +54,14 @@ Quando mudar o conteúdo, atualize também o `llms.txt` e a data `lastmod` do `s
 
 ## Editar o conteúdo
 
-Os textos em português estão direto no HTML; as traduções em inglês ficam no objeto `EN`, no script,
-com as mesmas chaves `data-i18n`. A trajetória (gráfico waterfall) está no array `CAREER`; ela também está pré-renderizada no HTML,
+Os textos em português estão direto no `index.html`; as traduções ficam em `_build/en.json`, com as
+mesmas chaves `data-i18n`. Depois de qualquer mudança, gere de novo a versão em inglês:
+
+```bash
+node _build/build-en.mjs
+```
+
+O gerador para com um erro se algum texto ficar sem tradução. As duas versões se apontam com
+`hreflang`, então o Google mostra a em português para quem busca em português e a em inglês para o
+resto. A trajetória (gráfico waterfall) está no array `CAREER`; ela também está pré-renderizada no HTML,
 para buscadores e agentes que não executam JavaScript. Se mudar o array, mude o HTML do `#wf` junto.

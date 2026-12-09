@@ -8,6 +8,9 @@
 <meta name="author" content="Devair Restani">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://devairrestani.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://devairrestani.github.io/">
+<link rel="alternate" hreflang="en" href="https://devairrestani.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://devairrestani.github.io/">
 <link rel="alternate" type="text/markdown" href="https://devairrestani.github.io/llms.txt" title="Resumo em Markdown para agentes de IA">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Devair Restani">
@@ -50,8 +53,8 @@
   }
 }
 </script>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -90,7 +93,8 @@ nav.scrolled{border-color:var(--line)}
 .nav-actions{display:flex;gap:8px;align-items:center}
 .btn-ghost{background:none;border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
 .btn-ghost:hover{border-color:var(--dim);background:var(--surface)}
-.btn-ghost[aria-pressed="true"]{border-color:var(--flame);color:var(--flame)}
+.btn-ghost[aria-current="page"]{border-color:var(--flame);color:var(--flame)}
+a.btn-ghost{text-decoration:none;display:inline-block}
 .logo,.btn-ghost{white-space:nowrap}
 @media (max-width:980px){.nav-links{display:none}.nav-actions{margin-left:auto}}
 @media (max-width:520px){.logo span:last-child{display:none}}
@@ -294,7 +298,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 96px}
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top" aria-label="Devair Restani"><img class="logo-photo" src="foto.jpg" alt="" width="32" height="32"><span>Devair Restani</span></a>
+    <a class="logo" href="#top" aria-label="Devair Restani"><img class="logo-photo" src="/foto.jpg" alt="" width="32" height="32"><span>Devair Restani</span></a>
     <div class="nav-links">
       <a href="#stack" data-i18n="nav.stack">Stack</a>
       <a href="#trabalho" data-i18n="nav.work">Projetos</a>
@@ -302,8 +306,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 96px}
       <a href="#contato" data-i18n="nav.contact">Contato</a>
     </div>
     <div class="nav-actions">
-      <button class="btn-ghost" id="lang-pt" aria-pressed="true">PT</button>
-      <button class="btn-ghost" id="lang-en" aria-pressed="false">EN</button>
+      <a class="btn-ghost" id="lang-pt" href="/" hreflang="pt-BR" lang="pt-BR" aria-current="page" aria-label="Português">PT</a>
+      <a class="btn-ghost" id="lang-en" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
     </div>
   </div>
 </nav>
@@ -329,7 +333,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 96px}
 
       <div class="side">
         <figure class="photo">
-          <img src="foto.jpg" alt="Foto de Devair Restani" width="640" height="640" fetchpriority="high">
+          <img src="/foto.jpg" alt="Foto de Devair Restani" width="640" height="640" fetchpriority="high">
           <figcaption><span class="pulse"></span><span data-i18n="hero.open">aberto a oportunidades</span></figcaption>
         </figure>
         <aside class="skills" aria-label="Skills">
@@ -500,71 +504,19 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 96px}
 <script>
 (() => {
   /* ---------------- i18n ---------------- */
-  const EN = {
-    "nav.stack":"Stack","nav.results":"Results","nav.work":"Projects","nav.path":"Path","nav.contact":"Contact",
-    "hero.kicker":"Full Stack Developer | Vue.js · C#/.NET · Python · Azure | Performance, architecture and product",
-    "hero.lead":"<b>Full stack</b> developer since 2019. I deliver the whole feature, from the Vue.js interface to C#/.NET and Python APIs and the Azure infrastructure, and I look after what comes after the deploy: <b>performance, cost and maintainability</b>.",
-    "hero.cta":"See the stack","hero.open":"open to work",
-    "sk.title":"my skills","sk.data":"data","sk.focus":"focus","sk.focusv":"performance · architecture · product",
-    "stack.tag":"// full stack, layer by layer","stack.h":"From screen<br>to cloud","stack.sub":"What I do in each layer, with which tools, and a production result that proves it.",
-    "L1.h":"Interface","L1.p":"Components, state and rendering performance on large, data-heavy screens, with the people using them in mind.","L1.e":"to open an admin screen in Vue.js",
-    "L2.h":"APIs &amp; services","L2.p":"APIs in C#/.NET and Python microservices when the problem calls for a different tool, such as recommendations and computer vision.","L2.b":"~1 s","L2.e":"to read an answer sheet from a photo",
-    "L3.h":"Data","L3.p":"Modeling, syncing between services and analyzing usage data to decide what to build next.","L3.e":"of memory in a recommendation service sync",
-    "L4.h":"Cloud &amp; infra","L4.p":"Infrastructure as code, services that scale to zero, deployment pipelines and status monitoring.","L4.b":"2 → 1","L4.e":"legacy apps merged, with lower Azure costs",
-    "by.tag":"// beyond the code","by.h":"How I<br>work",
-    "b1.h":"Measure before touching","b1.p":"First the number, then the cause, then the fix. That's how a performance or cost problem becomes a result you can show.",
-    "b2.h":"Think about the product","b2.p":"I understand the process behind each feature and validate ideas with working prototypes before investing in them.",
-    "b3.h":"Make the team faster","b3.p":"Shared documentation, automation and AI agents for testing and documentation: less friction for whoever comes next.",
-    "org.prod":"In production","lab.study":"Technical study","stack.data":"Data &amp; vision",
-    "stat.1":"building software in production since","stat.n2":"Screen → cloud","stat.2":"front end, back end, data and infrastructure, day to day",
-    "res.tag":"// before → after","res.h":"What got<br>lighter","res.sub":"Real production numbers. First I measure, then I find the cause, then I fix it.",
-    "res.1":"to open an admin screen in Vue.js","res.2":"of memory in the recommendation system sync","res.3":"to toggle a module on that same screen","res.4b":"2 codebases","res.4":"legacy Angular and Vue.js projects merged, with lower Azure costs",
-    "work.tag":"// projects","work.h":"Things I've<br>built","work.sub":"Each project shows the layers I worked on. Most of them cross more than one.",
-    "c1.h":"Always up-to-date recommendations, with 10× less memory","c1.p":"A recommendation service received data from the main platform through an incremental sync. It used up to 4 GB of memory and, when it failed, recommendations went stale without anyone noticing. I redesigned the sync to send a full snapshot of the data on every run, with per-customer visibility control. Peak memory dropped below 400 MB, and the whole sync takes 10 to 13 s, even at 10× the current volume. Then I analyzed usage data and proposed new kinds of recommendations.",
-    "c2.chip":"~1 s per sheet","c2.h":"Reading answer sheets from a photo","c2.p":"I built from scratch a service that reads the marked answers on a sheet from a phone photo. The sheet itself carries the bubble positions in a QR code, so there are no templates to register and nothing to calibrate. The service corrects rotation and wavy paper, and aligns sheets without a QR code by matching them against a reference image (SIFT). When there are no reads, it scales to zero and costs nothing.",
-    "c3.h":"A 14-second screen that now opens in 0.3","c3.p":"An admin screen in Vue.js took 14 s to open. I measured it and found the causes: more than 25,000 components on the page, calculations redone on every render and thousands of tooltips. I fixed them one by one. The screen now opens in under 0.3 s, and switching an option on or off went from 1.45 s to about 0.1 s.","c3.t":"Profiling",
-    "c4.chip":"no paid API","c4.h":"Image compression without a paid service","c4.p":"The platform paid an external service (TinyPNG) to compress images. I replaced it with an in-house .NET solution using Magick.NET: metadata stripping and color reduction with Floyd–Steinberg dithering, reaching the same compression rate. One less paid dependency.",
-    "c5.h":"Two legacy apps became one modern app","c5.p":"Parts of the same product lived in two separate apps, one in Angular and one in Vue.js. I merged everything into a single Vue.js codebase: lower hosting costs on Azure and one codebase for the team to maintain and evolve.",
-    "c6.h":"Secure upload without the backend in the path","c6.p":"A file upload study in which the browser sends the file straight to cloud storage (Azure Blob) through a temporary signed URL, without going through the server. The backend is still in charge of security: it checks permissions, status and link expiry, and only releases the download after a background process scans the file with an antivirus (ClamAV).","c6.link":"see the study →",
-    "path.tag":"// my path, as a waterfall","path.h":"Where I<br>come from","path.sub":"Like the DevTools Network tab: each bar is a period, on the same time axis.",
-    "contact.h":"Let's build<br>something <span>together?</span>","contact.cta":"Message me on LinkedIn","contact.gh":"See my GitHub"
-  };
-  const PT = {};
-  document.querySelectorAll("[data-i18n]").forEach(el => { PT[el.dataset.i18n] = el.innerHTML; });
-
   const UI = {
     pt:{ now:"hoje",
          foot:(kb,ms)=>`esta página: <b>${kb} KB</b> transferidos · carregou em <b>${ms} ms</b>`,
-         layers:["front","back","dados","infra"],
+        
          wfNote:"cinza: períodos anteriores · laranja: atual" },
     en:{ now:"now",
          foot:(kb,ms)=>`this page: <b>${kb} KB</b> transferred · loaded in <b>${ms} ms</b>`,
-         layers:["front","back","data","infra"],
+        
          wfNote:"gray: past · orange: current" }
   };
 
-  let lang = "pt";
-  try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("pt") ? "pt" : "en"); } catch(e) { lang = navigator.language.startsWith("pt") ? "pt" : "en"; }
-
-  function setLang(l){
-    lang = l;
-    const dict = l === "en" ? EN : PT;
-    document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
-    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
-    document.getElementById("lang-pt").setAttribute("aria-pressed", l === "pt");
-    document.getElementById("lang-en").setAttribute("aria-pressed", l === "en");
-    try { localStorage.setItem("lang", l); } catch(e) {}
-    renderWaterfall(); renderFoot(); renderLayers();
-  }
-  function renderLayers(){
-    const keys = ["front","back","data","infra"], names = UI[lang].layers;
-    document.querySelectorAll(".lhit").forEach(el => {
-      const on = el.dataset.l.split(",");
-      el.innerHTML = keys.map((k,i) => `<i class="${on.includes(k) ? "on" : ""}">${names[i]}</i>`).join("");
-    });
-  }
-  document.getElementById("lang-pt").onclick = () => setLang("pt");
-  document.getElementById("lang-en").onclick = () => setLang("en");
+  const lang = document.documentElement.lang.startsWith("en") ? "en" : "pt";
+  function renderAll(){ renderWaterfall(); renderFoot(); }
 
   /* ---------------- nav border ---------------- */
   const nav = document.getElementById("nav");
@@ -622,7 +574,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 96px}
   }
 
   /* ---------------- boot ---------------- */
-  setLang(lang);
+  renderAll();
   function afterLoad(){
     perf = readPerf();
     renderFoot();

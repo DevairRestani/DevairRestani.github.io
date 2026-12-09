@@ -2,11 +2,12 @@
 
 > Desenvolvedor full stack desde 2019. Entrega a funcionalidade inteira, da interface em Vue.js às APIs em C#/.NET e Python e à infraestrutura no Azure, e cuida do que vem depois do deploy: performance, custo e manutenção. Aberto a oportunidades.
 
-Full stack developer since 2019 (Vue.js, C#/.NET, Python, Azure), focused on performance, architecture and product. Open to new opportunities. The site is in Portuguese with an English toggle; this file summarizes everything on it.
+Full stack developer since 2019 (Vue.js, C#/.NET, Python, Azure), focused on performance, architecture and product. Open to new opportunities. The site has a Portuguese version (/) and an English version (/en/); this file summarizes everything on it.
 
 ## Links
 
-- [Portfólio](https://devairrestani.github.io/): página principal (PT, com versão em EN)
+- [Portfólio em português](https://devairrestani.github.io/): página principal
+- [Portfolio in English](https://devairrestani.github.io/en/): same content in English
 - [LinkedIn](https://www.linkedin.com/in/devair-restani/): perfil profissional e contato
 - [GitHub](https://github.com/DevairRestani): código
 
