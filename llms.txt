@@ -1,0 +1,44 @@
+# Devair Restani — Full Stack Developer
+
+> Desenvolvedor full stack desde 2019. Entrega a funcionalidade inteira, da interface em Vue.js às APIs em C#/.NET e Python e à infraestrutura no Azure, e cuida do que vem depois do deploy: performance, custo e manutenção. Aberto a oportunidades.
+
+Full stack developer since 2019 (Vue.js, C#/.NET, Python, Azure), focused on performance, architecture and product. Open to new opportunities. The site is in Portuguese with an English toggle; this file summarizes everything on it.
+
+## Links
+
+- [Portfólio](https://devairrestani.github.io/): página principal (PT, com versão em EN)
+- [LinkedIn](https://www.linkedin.com/in/devair-restani/): perfil profissional e contato
+- [GitHub](https://github.com/DevairRestani): código
+
+## Stack
+
+- Front-end: Vue.js (principal), JavaScript, Angular, HTML/CSS. Componentes, estado e performance de renderização em telas grandes e cheias de dados.
+- Back-end: C#/.NET e Python (principais), FastAPI, Node.js, OpenCV. APIs em .NET e microsserviços em Python quando o problema pede, como recomendação e visão computacional.
+- Dados: PostgreSQL (principal), SQL Server, Azure Blob Storage.
+- Cloud e infra: Microsoft Azure (Functions, Container Apps), Azure DevOps, Terraform, Docker, Linux.
+
+## Projetos em produção
+
+- Recomendações sempre em dia, com 10× menos memória: redesenhou a sincronização de um serviço de recomendação para enviar um retrato completo dos dados a cada execução, com controle de visibilidade por cliente. Pico de memória de 4 GB para menos de 400 MB; sincronização completa em 10–13 s, mesmo com 10× o volume atual. Python, FastAPI, .NET, Azure Functions.
+- Leitura de folhas de resposta por foto: serviço criado do zero que lê respostas marcadas a partir de uma foto de celular (~1 s por folha). A folha traz a posição das bolhas num QR code; corrige rotação e papel ondulado e alinha folhas sem QR code com SIFT. Escala a zero quando ocioso. Python, OpenCV, Azure Container Apps, Terraform.
+- Tela de 14 s que passou a abrir em 0,3 s: tela administrativa em Vue.js com mais de 25 mil componentes, cálculos repetidos a cada renderização e milhares de tooltips. Após medir e corrigir cada causa, abre em menos de 0,3 s; alternar uma opção caiu de 1,45 s para ~0,1 s.
+- Compressão de imagens sem serviço pago: substituiu um serviço externo (TinyPNG) por solução própria em .NET com Magick.NET (remoção de metadados, redução de cores com dithering Floyd–Steinberg), com a mesma taxa de compressão.
+- Duas aplicações legadas viraram uma moderna: unificou partes do mesmo produto, antes divididas entre Angular e Vue.js, numa só base em Vue.js, com menor custo no Azure e um único código para manter.
+
+## Estudo técnico
+
+- [Upload seguro sem passar pelo backend](https://lnkd.in/da2KFs6h): o navegador envia o arquivo direto ao Azure Blob por URL assinada e temporária; o backend valida permissões, status e validade do link e só libera o download depois da verificação antivírus (ClamAV) em segundo plano. .NET, PostgreSQL, Azurite, ClamAV, Docker.
+
+## Como trabalha
+
+- Mede antes de mexer: primeiro o número, depois a causa, depois a correção.
+- Pensa no produto: entende o processo por trás da funcionalidade e valida ideias com protótipos funcionais.
+- Deixa o time mais rápido: documentação compartilhada, automações e agentes de IA em testes e documentação.
+
+## Trajetória
+
+- 2022–hoje: Educacross, desenvolvedor web pleno (full stack)
+- 2021–2022: Educacross, desenvolvedor web júnior
+- 2021: Cast group, desenvolvedor júnior
+- 2019–2020: SPCM, estágio full stack .NET
+- 2017–2020: Fatec Taquaritinga, Análise e Desenvolvimento de Sistemas
